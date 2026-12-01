@@ -13,6 +13,11 @@ on:
 permissions:
   contents: write
 
+# never let two refreshes (e.g. a schedule and a push) race each other
+concurrency:
+  group: repo-galaxy
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -38,5 +43,8 @@ jobs:
             echo "No changes."
           else
             git commit -m "chore: refresh repo galaxy"
-            git push
+            # main may have moved while this job ran (e.g. you pushed an edit):
+            # replay the bot commit on top instead of failing the push
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

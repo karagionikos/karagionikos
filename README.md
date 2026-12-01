@@ -2,11 +2,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/repo-galaxy-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/repo-galaxy-light.svg">
-    <img alt="Hi there, Name's Nikos. Studying Applied Informatics in Computer Science at the University of Macedonia, Thessaloniki. Building web tools, desktop apps, systems programs, pipelines, plus machine learning coursework. Repo galaxy: each star is one of my repositories." src="./assets/repo-galaxy-dark.svg" width="100%">
+    <img alt="Nikos's profile card: about me, and an ASCII galaxy where each star is one of my pinned repositories" src="./assets/repo-galaxy-dark.svg" width="100%">
   </picture>
 </a>
 
-<!-- The card is regenerated every Monday by .github/workflows/repo-galaxy.yml.
+<!-- The card is checked every Monday by .github/workflows/repo-galaxy.yml and
+     re-committed only when it changed (e.g. you re-pinned a repo).
      Edit the text and links in galaxy/config.json. -->
 
 <!--### Tech
